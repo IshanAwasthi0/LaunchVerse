@@ -11,16 +11,65 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+@theme{
+  --font-lobster: "Lobster Two", sans-serif;
+  --font-courier: "Courier Prime", monospace;
+  
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fafafa;
+  }
+}
+@utility font-lobster {
+  font-family: var(--font-lobster);
+}
+
+@utility font-courier {
+  font-family: var(--font-courier);
+}
+
+@layer utilities {
+  .heading{
+    @apply text-6xl bg-black px-8 py-4 flex justify-center items-center font-lobster font-bold text-white text-center;
+  }
+  .sub-heading{
+    @apply text-lg text-white
+  }
+  .heading-container{
+    @apply flex justify-center flex-col items-center h-125 w-full bg-pink-600 gap-8;
+  }
+  .pattern{
+    background-image: linear-gradient(
+      to right,
+      transparent 98.5%,
+      #ff9ccaad 98.5%
+    );
+    background-size: 3% 100%;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+  .search-bar{
+    @apply w-150 h-4 bg-white rounded-full p-7 text-2xl border-4 box-border ;
+  }
+  .search-btns{
+    @apply flex justify-center items-center w-12 h-12 bg-black text-white rounded-full cursor-pointer
+  }
+  .nav-btn{
+    @apply cursor-pointer text-slate-600 duration-200 hover:text-black
+  }
+  .idea-grid{
+    @apply grid md:grid-cols-3 sm:grid-cols-1 gap-6
+  }
+  .idea-card{
+    @apply border-t-3 border-l-3 border-r-6 border-b-6 rounded-xl p-4 flex flex-col hover:bg-pink-200 hover:border-pink-600 transition duration-200
+  }
+  .flex-between{
+    @apply flex justify-between
   }
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
