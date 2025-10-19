@@ -10,8 +10,8 @@ const Navbar = async () => {
             <header className='p-4 bg-white shadow-lg h-15 flex items-center'>
                 <nav className='w-full flex justify-between items-center'>
                     <Link href="/">
-                        <span className='text-pink-600 text-xl'>idea</span>
-                        <span className='text-black text-xl'>Hub</span>
+                        <span className='text-pink-600 text-xl'>Launch</span>
+                        <span className='text-black text-xl'>Verse</span>
                     </Link>
                     <div className='flex gap-8 items-center'>
                         {session && session?.user ?  (

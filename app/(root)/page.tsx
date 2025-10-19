@@ -1,13 +1,13 @@
-import React from 'react'
 import SearchBar from '../components/SearchBar'
 import IdeaCard from '../components/IdeaCard'
 import { STARTUPS_QUERY } from '@/sanity/lib/queries'
 import { IdeaCardType } from '../components/IdeaCard'
-import { sanityFetch } from '@/sanity/lib/live'
+import { sanityFetch, SanityLive } from '@/sanity/lib/live'
 
-const Home = async ({ searchParams }: { searchParams: {query?: string} }) => {
+const Home = async ({ searchParams }: { searchParams: Promise<{query?: string}> }) => {
   const query = (await searchParams).query
-  const { data: posts } = await sanityFetch({query: STARTUPS_QUERY})
+  const params = {search: query || null}
+  const { data: posts } = await sanityFetch({query: STARTUPS_QUERY, params})
   /* const posts = [{
     _createdAt: new Date(),
     views: 12,
@@ -43,7 +43,7 @@ const Home = async ({ searchParams }: { searchParams: {query?: string} }) => {
       </header>
       <section className='px-[5%] my-8'>
         <h1 className='text-3xl font-bold mb-8'>
-          {query? `Search results for ${query}` : 'All Ideas'}
+          {query? `Search results for ${query}` : 'All Startups'}
         </h1>
         <div className='idea-grid'>
           {posts?.length > 0 ? (
@@ -56,6 +56,7 @@ const Home = async ({ searchParams }: { searchParams: {query?: string} }) => {
           }
         </div>
       </section>
+      <SanityLive />
     </>
   )
 }

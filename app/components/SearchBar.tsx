@@ -13,7 +13,7 @@ const SearchBar = ({query}: {query?: string}) => {
             <input type="text"
             name='query'
             defaultValue={query}
-            placeholder='Search ideas'
+            placeholder='Search startups'
             className='search-bar'/>
             <div className='absolute top-2 right-2'>
                 <div className='flex gap-4 items-center'>

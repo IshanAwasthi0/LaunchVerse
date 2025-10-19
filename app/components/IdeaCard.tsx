@@ -16,14 +16,14 @@ const IdeaCard = ({post}: {post: IdeaCardType}) => {
             <Link href={`/users/${author?._id}`} className="w-fit hover:underline">
                 <h1 className="cursor-pointer">{ author?.name }</h1>
             </Link>
-            <h1 className="text-2xl font-lobster font-semibold mb-4">{ title }</h1>
-            <p>{ description }</p>
+            <h1 className="text-2xl font-lobster font-semibold mb-4 line-clamp-1">{ title }</h1>
+            <p className="line-clamp-2">{ description }</p>
             <img src={image} alt="placeholder" className="my-4 w-full rounded-xl h-50"/>
             <div className="flex-between">
                 <Link href={`/?query=${category?.toLowerCase()}`}>
                     <p>{ category }</p>
                 </Link>
-                <Link href={`/users/${author?._id}`}>
+                <Link href={`/startup/${_id}`}>
                     <button className="px-3 py-1 bg-black text-white rounded-full cursor-pointer hover:bg-gray-800 transition duration-200">
                         Details
                     </button>
