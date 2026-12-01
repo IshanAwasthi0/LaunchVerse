@@ -7,7 +7,7 @@ import { sanityFetch, SanityLive } from '@/sanity/lib/live'
 const Home = async ({ searchParams }: { searchParams: Promise<{query?: string}> }) => {
   const query = (await searchParams).query
   const params = {search: query || null}
-  const { data: posts } = await sanityFetch({query: STARTUPS_QUERY, params})
+  const { data: posts } = await sanityFetch({query: STARTUPS_QUERY, params}) as { data: IdeaCardType[] }
   /* const posts = [{
     _createdAt: new Date(),
     views: 12,
